@@ -13,7 +13,8 @@ const linkClassName =
 const QUESTIONS: readonly { question: string; answer: ReactNode }[] = [
   {
     question: "¿Qué cuenta como usuario?",
-    answer: "Cada persona de tu equipo que entra a Nexus. El agente no cuenta.",
+    answer:
+      "Cada persona de tu equipo que entra a Nexus, salvo los comerciales, que se cuentan aparte. El agente no cuenta.",
   },
   {
     question: "¿Qué es un correo vinculado?",

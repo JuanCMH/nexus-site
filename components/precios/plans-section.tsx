@@ -26,9 +26,9 @@ export function PlansSection({ trm }: { trm: Trm | null }) {
           Un plan para cada tipo de agencia
         </h1>
         <p className="rise-move mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground [animation-delay:160ms] md:text-xl">
-          Desde quien trabaja solo hasta la corredora con áreas y decenas de
-          usuarios. Todos los planes traen todas las funciones de Nexus; lo que
-          cambia es el tamaño.
+          Desde el asesor que trabaja con una sola aseguradora hasta la
+          corredora con áreas y decenas de usuarios. Todos los planes traen
+          todas las funciones de Nexus; lo que cambia es el tamaño.
         </p>
         <div className="rise mt-8 [animation-delay:240ms]">
           <BillingToggle />

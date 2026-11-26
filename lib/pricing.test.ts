@@ -15,6 +15,30 @@ describe("las cifras aprobadas", () => {
   });
 });
 
+describe("comerciales y portales (dueño, 2026-11-26)", () => {
+  test("Independiente admite 1 usuario adicional, a USD 19", () => {
+    const [independiente] = PRICED_PLANS;
+    expect(independiente.maxUsers).toBe(2);
+    expect(independiente.extraUser).toEqual({ monthly: 19, annual: 16 });
+  });
+
+  test("comerciales: 0, 3 hasta 5 y 10 hasta 15, a USD 5 cada adicional", () => {
+    expect(PRICED_PLANS.map((plan) => plan.commercials)).toEqual([
+      { included: 0, max: 0, extra: null },
+      { included: 3, max: 5, extra: 5 },
+      { included: 10, max: 15, extra: 5 },
+    ]);
+  });
+
+  test("portales de aseguradoras: 1, 8 más USD 10 cada adicional, y todos", () => {
+    expect(PRICED_PLANS.map((plan) => plan.insurerPortals)).toEqual([
+      { included: 1, extra: null },
+      { included: 8, extra: 10 },
+      { included: "all", extra: null },
+    ]);
+  });
+});
+
 describe("formatUsd", () => {
   test("punto de miles también con cuatro dígitos, y coma decimal", () => {
     expect(formatUsd(1284)).toBe("USD 1.284");

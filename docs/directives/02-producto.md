@@ -236,12 +236,24 @@ ajustar. El sitio no hace bandera de lo que no se cobra («ilimitado», «sin
 cupos», «gratis para siempre»): describe lo que trae cada plan (dueño,
 2026-10-14).
 
-| Plan | Mensual | Anual, al mes | Usuarios incluidos / máximo | Usuario adicional (mes · anual) | Correos vinculados | Almacenamiento |
-|---|---|---|---|---|---|---|
-| Independiente | 39 | 32 (384 al año) | 1 / 1 | — | 2 | 15 GB |
-| Agencia | 129 | 107 (1.284 al año) | 5 / 10 | 19 · 16 | 7 | 100 GB |
-| Agencia+ | 279 | 232 (2.784 al año) | 15 / 25 | 15 · 12 | 17 | 300 GB |
-| Corredora | A convenir | — | desde 26 | desde 14 | a medida | a medida |
+| Plan | Mensual | Anual, al mes | Usuarios incluidos / máximo | Usuario adicional (mes · anual) | Comerciales incluidos / máximo | Portales de aseguradoras | Correos vinculados | Almacenamiento |
+|---|---|---|---|---|---|---|---|---|
+| Independiente | 39 | 32 (384 al año) | 1 / 2 | 19 · 16 | — | 1 | 2 | 15 GB |
+| Agencia | 129 | 107 (1.284 al año) | 5 / 10 | 19 · 16 | 3 / 5 | 8 | 7 | 100 GB |
+| Agencia+ | 279 | 232 (2.784 al año) | 15 / 25 | 15 · 12 | 10 / 15 | todos los de la agencia | 17 | 300 GB |
+| Corredora | A convenir | — | desde 26 | desde 14 | a medida | todos los de la agencia | a medida | a medida |
+
+- **Comerciales y portales** (dueño, 2026-11-26,
+  `docs/plans/2026-11-26-precios-comerciales-y-portales-design.md`). El
+  comercial es un tipo de usuario aparte, con características propias que
+  la app aún no tiene; no cuenta en los usuarios del plan. Cada comercial
+  adicional cuesta USD 5 al mes, igual pagando el año. Cada portal de
+  aseguradora sobre los 8 de Agencia cuesta USD 10 al mes, igual pagando el
+  año. SECOP II no cuenta como portal. Independiente no admite comerciales
+  ni más de 1 portal. **El dueño decidió publicar los comerciales y los
+  límites de portales antes de que la app los tenga**: es la única
+  excepción a «se afirma lo que existe» de este documento, y se cierra
+  cuando `nexus-app` los implemente.
 
 - **Agencia es el plan recomendado** y la página lo destaca. No se dice «el
   más popular»: no hay datos que lo sostengan (§7).

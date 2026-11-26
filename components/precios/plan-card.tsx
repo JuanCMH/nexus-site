@@ -22,12 +22,21 @@ export function PlanCard({ plan, trm }: PlanCardProps) {
   const { total, savings } = annualTotals(plan);
 
   const users =
-    plan.maxUsers === 1
-      ? "1 usuario"
-      : `${plan.includedUsers} incluidos, hasta ${plan.maxUsers}`;
+    plan.maxUsers === plan.includedUsers
+      ? `${plan.includedUsers} ${plan.includedUsers === 1 ? "usuario" : "usuarios"}`
+      : `${plan.includedUsers} ${plan.includedUsers === 1 ? "incluido" : "incluidos"}, hasta ${plan.maxUsers}`;
   const extraUser = plan.extraUser
-    ? `${formatUsd(plan.extraUser[billing])} al mes cada uno; suma 1 correo vinculado`
+    ? `${formatUsd(plan.extraUser[billing])} al mes${plan.maxUsers - plan.includedUsers > 1 ? " cada uno" : ""}; suma 1 correo vinculado`
     : "Para sumar otro, pasa a Agencia";
+  const { commercials, insurerPortals } = plan;
+  const commercialsValue =
+    commercials.max === 0
+      ? "No incluye"
+      : `${commercials.included} incluidos, hasta ${commercials.max}${commercials.extra === null ? "" : `; ${formatUsd(commercials.extra)} al mes cada adicional`}`;
+  const portalsValue =
+    insurerPortals.included === "all"
+      ? "Todos los de la agencia"
+      : `${insurerPortals.included}${insurerPortals.extra === null ? "" : `; ${formatUsd(insurerPortals.extra)} al mes cada adicional`}`;
 
   return (
     <article
@@ -73,6 +82,8 @@ export function PlanCard({ plan, trm }: PlanCardProps) {
         facts={[
           { label: "Usuarios", value: users },
           { label: "Usuario adicional", value: extraUser },
+          { label: "Comerciales", value: commercialsValue },
+          { label: "Portales de aseguradoras", value: portalsValue },
           { label: "Correos vinculados", value: String(plan.mailboxes) },
           {
             label: "Almacenamiento",

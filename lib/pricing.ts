@@ -37,6 +37,20 @@ export type PricedPlan = {
    * trae un correo vinculado más; el almacenamiento no cambia.
    */
   extraUser: ByBilling | null;
+  /**
+   * Los comerciales: un tipo de usuario aparte, que no cuenta en
+   * `includedUsers` (dueño, 2026-11-26). `extra`: lo que cuesta al mes cada
+   * uno sobre los incluidos, igual en mensual y en anual; `null` si el plan
+   * no los admite.
+   */
+  commercials: { included: number; max: number; extra: number | null };
+  /**
+   * Los portales de aseguradoras que la agencia puede conectar. SECOP II no
+   * cuenta (dueño, 2026-11-26). `"all"`: todos los de la agencia. `extra`:
+   * lo que cuesta al mes cada portal sobre los incluidos, igual en mensual y
+   * en anual; `null` si el plan no admite más.
+   */
+  insurerPortals: { included: number | "all"; extra: number | null };
   claudePlan: ClaudePlan;
   /** El plan que la página destaca. Uno solo. */
   recommended?: true;
@@ -50,13 +64,15 @@ export const PRICED_PLANS: readonly PricedPlan[] = [
   {
     id: "independiente",
     name: "Independiente",
-    audience: "Para quien trabaja solo",
+    audience: "Para el asesor que trabaja con una sola aseguradora",
     includedUsers: 1,
-    maxUsers: 1,
+    maxUsers: 2,
     mailboxes: 2,
     storageGb: 15,
     base: { monthly: 39, annual: 32 },
-    extraUser: null,
+    extraUser: { monthly: 19, annual: 16 },
+    commercials: { included: 0, max: 0, extra: null },
+    insurerPortals: { included: 1, extra: null },
     claudePlan: "Pro",
     onboarding: {
       price: 150,
@@ -74,6 +90,8 @@ export const PRICED_PLANS: readonly PricedPlan[] = [
     storageGb: 100,
     base: { monthly: 129, annual: 107 },
     extraUser: { monthly: 19, annual: 16 },
+    commercials: { included: 3, max: 5, extra: 5 },
+    insurerPortals: { included: 8, extra: 10 },
     claudePlan: "Max 5x",
     recommended: true,
     onboarding: {
@@ -92,6 +110,8 @@ export const PRICED_PLANS: readonly PricedPlan[] = [
     storageGb: 300,
     base: { monthly: 279, annual: 232 },
     extraUser: { monthly: 15, annual: 12 },
+    commercials: { included: 10, max: 15, extra: 5 },
+    insurerPortals: { included: "all", extra: null },
     claudePlan: "Max 20x",
     onboarding: {
       price: 1000,

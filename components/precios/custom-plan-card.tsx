@@ -31,6 +31,11 @@ export function CustomPlanCard() {
             label: "Usuario adicional",
             value: `Desde ${formatUsd(CUSTOM_PLAN.extraUserFrom)} al mes; suma 1 correo vinculado`,
           },
+          { label: "Comerciales", value: "A medida" },
+          {
+            label: "Portales de aseguradoras",
+            value: "Todos los de la agencia",
+          },
           { label: "Correos vinculados", value: "A medida" },
           { label: "Almacenamiento", value: "A medida" },
           { label: "Claude recomendado", value: CUSTOM_PLAN.claudePlan },
