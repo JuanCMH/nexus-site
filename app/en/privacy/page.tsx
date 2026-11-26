@@ -6,9 +6,9 @@ import { CONTROLLER, formatLegalDate, PRIVACY_POLICY } from "@/lib/legal";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = {
-  title: "Privacy policy",
+  title: "Privacy and personal data processing policy",
   description:
-    "What data Nexus processes, why, who it shares it with, how long it keeps it, and how to ask for it to be accessed, corrected or deleted.",
+    "Personal data processed by Nexus, purposes of processing, providers with which it is shared, retention periods and the procedure for data subjects to exercise their rights.",
   ...pageMetadata("/en/privacy", {
     locale: "en_US",
     es: "/privacidad",
@@ -21,38 +21,38 @@ export const metadata: Metadata = {
 const PROVIDERS = [
   [
     "Convex",
-    "The database, file storage and server for Nexus and its connector",
+    "Database, file storage and server for Nexus and its connector",
     "All of the above",
   ],
   [
     "Vercel",
-    "Serves the web version and this site",
-    "Technical data of each visit; agency data goes straight to Convex",
+    "Hosting of the web version and of this site",
+    "Technical data of each visit; agency data is transmitted directly to Convex",
   ],
   [
     "Resend",
-    "Sends account emails and billing statements",
-    "The recipient and content of those emails",
+    "Delivery of account emails and billing statements",
+    "Recipient and content of those emails",
   ],
   [
     "Anthropic",
-    "Receives notifications to the agency’s Claude routine",
-    "Only identifiers and what happened",
+    "Receipt of notifications addressed to the agency’s Claude routine",
+    "Only identifiers and a description of the event",
   ],
   [
     "OpenAI",
-    "Receives notifications to the agency’s ChatGPT agent",
-    "Only identifiers and what happened",
+    "Receipt of notifications addressed to the agency’s ChatGPT agent",
+    "Only identifiers and a description of the event",
   ],
-  ["GitHub", "Distributes desktop app updates", "No agency data"],
+  ["GitHub", "Distribution of desktop application updates", "No agency data"],
 ] as const;
 
 export default function PrivacyEnPage() {
   return (
     <DocumentPage
       lang="en"
-      title="Privacy policy"
-      lead="What data Nexus processes, why, who it shares it with, how long it keeps it, and how to ask for it to be accessed, corrected or deleted."
+      title="Privacy and personal data processing policy"
+      lead="This policy sets out which personal data Nexus processes, for what purposes, with whom it is shared, how long it is retained and how data subjects may exercise their rights."
       meta={`Version ${PRIVACY_POLICY.version} · effective ${formatLegalDate(PRIVACY_POLICY.effectiveDate, "en-US")}`}
       translation={{
         href: "/privacidad",
@@ -65,71 +65,76 @@ export default function PrivacyEnPage() {
         version.
       </p>
 
-      <h2>Who is responsible</h2>
+      <h2>1. Data controller</h2>
       <p>
-        Nexus belongs to {CONTROLLER.name} (“MAIN”), Colombian tax ID (NIT){" "}
-        {CONTROLLER.nit}, located at {CONTROLLER.address}. For anything in this
-        policy, the contact is <SupportEmailLink subject="Privacy" />.
+        Nexus is owned by {CONTROLLER.name} (“MAIN”), a company with Colombian
+        tax ID (NIT) {CONTROLLER.nit}, domiciled at {CONTROLLER.address}.
+        Telephone: {CONTROLLER.phone}. Email for any matter related to this
+        policy: <SupportEmailLink subject="Privacy" />.
       </p>
       <p>
-        This policy is governed by Colombian law, in particular Law 1581 of 2012
-        on personal data protection.
+        This policy is issued under Colombian law, in particular Law 1581 of
+        2012 and Decree 1377 of 2013, compiled in Decree 1074 of 2015.
       </p>
 
-      <h2>What it covers</h2>
+      <h2>2. Scope</h2>
       <p>
-        Nexus in all its forms: the desktop app, the web version and the
-        connector through which an agency’s agent accesses Nexus. It also covers
-        this site.
+        This policy applies to Nexus in all its forms: the desktop application,
+        the web version and the connector through which an agency’s agent
+        accesses Nexus. It also applies to this site.
       </p>
-      <p>Nexus processes two kinds of data, with different roles:</p>
+      <p>
+        Nexus processes two kinds of personal data, for which MAIN performs
+        different roles:
+      </p>
       <ul>
         <li>
-          <strong>Data about the people who use Nexus.</strong> MAIN is the
-          controller.
+          <strong>Data about Nexus users.</strong> MAIN is the data controller.
         </li>
         <li>
           <strong>Data an agency records about its clients.</strong> The agency
-          is the controller: it obtains its clients’ authorization and handles
-          their requests. MAIN is the processor and handles that data only to
-          provide the service, as set out in the{" "}
-          <Link href="/terminos">Terms of Use</Link> (in Spanish) each agency
-          accepts.
+          is the data controller: it is responsible for obtaining its clients’
+          authorization and handling their inquiries and claims. MAIN acts as
+          data processor and processes that data solely to provide the service,
+          under the <Link href="/terminos">Terms of Use</Link> (in Spanish)
+          accepted by each agency.
         </li>
       </ul>
 
-      <h2>Data about the people who use Nexus</h2>
+      <h2>3. Data about Nexus users</h2>
       <ul>
         <li>
-          <strong>Account:</strong> name, email, password and, if added, a
-          profile photo. The password is not stored: only its hash is, a value
-          computed from it from which the password cannot be obtained. If the
-          person turns on two-step verification, its secret and the hashes of
-          the recovery codes are stored.
+          <strong>Account:</strong> name, email address, password and, when the
+          user adds one, a profile photo. The password is not stored; only its
+          hash is retained, a value derived from it from which the password
+          cannot be obtained. When the user enables two-step verification, its
+          secret and the hashes of the recovery codes are stored.
         </li>
         <li>
-          <strong>Within each agency:</strong> role, additional permissions and,
-          if the agency records them, job title and work phone.
+          <strong>Membership in each agency:</strong> role, additional
+          permissions and, when the agency records them, job title and work
+          phone.
         </li>
         <li>
-          <strong>Security:</strong> the computers and browsers approved to open
-          the access vault, where the agency keeps its passwords (their name and
-          when they were used) and their sessions; password recovery and email
-          verification codes, which expire.
+          <strong>Security:</strong> the computers and browsers authorized to
+          open the access vault, where the agency keeps its passwords, with
+          their name and the dates on which they were used; sessions; and
+          password recovery and email verification codes, which expire.
         </li>
         <li>
-          <strong>Activity:</strong> the agency’s activity log (who created,
-          changed or deleted what, and when) and the acceptance of the Terms of
-          Use (who, when and which version).
+          <strong>Activity:</strong> the agency’s activity log, which records
+          who created, modified or deleted each item and on what date, and the
+          record of acceptance of the Terms of Use, with the user, the date and
+          the accepted version.
         </li>
         <li>
-          <strong>Diagnostics:</strong> app errors (the technical message,
-          screen, version, operating system and the person who hit them) and
-          failures of the agent’s tools.
+          <strong>Diagnostics:</strong> application errors, with the technical
+          message, screen, version, operating system and user in which they
+          occurred, and failures of the agent’s tools.
         </li>
         <li>
-          <strong>Ideas and problems</strong> the person sends from the app,
-          with the screen and version.
+          <strong>Ideas and problems</strong> the user submits from the
+          application, together with the screen and version.
         </li>
         <li>
           <strong>Billing:</strong> the agency’s plan, its usage, its billing
@@ -138,90 +143,94 @@ export default function PrivacyEnPage() {
         </li>
       </ul>
 
-      <h2>Data an agency records</h2>
+      <h2>4. Data recorded by an agency</h2>
       <ul>
         <li>
-          <strong>Its portfolio:</strong> clients and policies, with the fields
-          the agency defines in its templates (identification, contact details,
-          insured assets, amounts, among others) and the evidence for each value
-          (the quote, page and document it came from).
+          <strong>Portfolio:</strong> clients and policies, with the fields the
+          agency defines in its templates (identification, contact details,
+          insured assets and amounts, among others), and the evidence for each
+          value: the quote, page and source document.
         </li>
         <li>
-          <strong>Its work:</strong> documents and their files, tasks and their
-          history, surety bond quotes, drafted and pending emails, email
+          <strong>Operations:</strong> documents and their files, tasks and
+          their history, surety bond quotes, drafted and pending emails, email
           templates, references, flows and criteria.
         </li>
         <li>
-          <strong>Its linked mailboxes:</strong> Nexus reads the email accounts
+          <strong>Linked email accounts:</strong> Nexus reads the email accounts
           the agency links, on the mail servers the agency uses, and sends an
-          email only when a person decides to. Each linked email account’s
-          password is stored encrypted.
+          email only when a person so decides. The password of each linked email
+          account is stored encrypted.
         </li>
         <li>
-          <strong>Its vault:</strong> passwords are encrypted on the computer of
-          the person who saves them before being sent. Nexus stores only the
+          <strong>Vault:</strong> passwords are encrypted on the computer of the
+          person who saves them before they are sent. Nexus stores only the
           encrypted text and cannot read or recover it.
         </li>
       </ul>
 
-      <h2>What it is used for</h2>
+      <h2>5. Purposes of processing</h2>
       <p>
-        To provide the service, protect accounts, give support, fix errors and
-        issue billing statements. Nexus sends password recovery and email
-        verification codes, and billing statements, by email.
+        Data is processed to provide the service, protect accounts, provide
+        support, fix errors and issue billing statements. For those purposes,
+        Nexus sends password recovery and email verification codes, as well as
+        billing statements, by email.
       </p>
       <p>
         MAIN does not sell, transfer or share an agency’s data, and does not
         access it except to provide the service, at the agency’s request or to
-        fix an error. Nexus uses no third-party analytics or advertising.
+        fix an error. Nexus does not use third-party analytics or advertising.
       </p>
 
-      <h2>The agent: the agency’s assistant, under its own account</h2>
+      <h2>6. The agency’s agent</h2>
       <p>
-        Nexus does not include artificial intelligence. Through the Nexus
-        connector, each agency can connect{" "}
-        <strong>the assistant it chooses, under its own account</strong>:
+        Nexus does not include its own artificial intelligence. Through the
+        Nexus connector, each agency may connect{" "}
+        <strong>the assistant of its choice, under its own account</strong>:
         Claude, from Anthropic, or another compatible one, such as ChatGPT, from
         OpenAI.
       </p>
       <ul>
         <li>
-          What the agent reads through the connector (clients, policies, emails,
-          documents) reaches that assistant’s provider by the agency’s decision
-          and is handled under the account and terms the agency has with that
-          provider. The agency chooses what to connect and can cut the
-          connection in Nexus at any time.
+          Information the agent accesses through the connector (clients,
+          policies, emails and documents) is transmitted to that assistant’s
+          provider by the agency’s decision, and is processed under the account
+          and terms the agency has with that provider. The agency decides what
+          to connect and may remove the connection in Nexus at any time.
         </li>
         <li>
-          The agency’s connection sees and does what the agent’s permissions
-          allow. If a person connects their own assistant («Mi asistente»), that
-          connection sees and does what that person’s role allows, and what it
-          reads reaches the provider of the account they connected it with.
+          The agency’s connection may only access and perform what the agent’s
+          permissions allow. When a user connects their own assistant («Mi
+          asistente»), that connection may only access and perform what that
+          user’s role allows, and the information accessed is transmitted to the
+          provider of the account used to connect it.
         </li>
         <li>
-          To keep the connection, Nexus stores a hash of the access and refresh
-          credentials, not the credentials, the name of the connected program,
-          who approved it and when it was used.
+          To maintain the connection, Nexus stores a hash of the access and
+          refresh credentials, not the credentials themselves, together with the
+          name of the connected program, the user who approved it and the dates
+          on which it was used.
         </li>
         <li>
-          Files the agent reads or uploads travel through links that expire
-          after thirty minutes.
+          Files the agent reads or uploads are transmitted through links that
+          expire after thirty (30) minutes.
         </li>
         <li>
-          If the agency saves a trigger to notify its assistant (a Claude
+          If the agency configures a trigger to notify its assistant (a Claude
           routine, a ChatGPT agent or an address of its own), Nexus sends it
-          notifications that carry only identifiers and what happened, never
-          client data. The trigger key is stored encrypted.
+          notifications that contain only identifiers and a description of the
+          event, never client data. The trigger key is stored encrypted.
         </li>
       </ul>
       <p>
-        How to connect and what the agent can do:{" "}
-        <Link href="/en/agent">Connect Claude to Nexus</Link>.
+        The guide <Link href="/en/agent">Connect Claude to Nexus</Link>{" "}
+        describes how the agent is connected and what it can do.
       </p>
 
-      <h2>Who it is shared with</h2>
+      <h2>7. Providers with which data is shared</h2>
       <p>
-        With the providers that run Nexus, and only with what each one needs:
+        MAIN shares data only with the providers that operate Nexus, and only to
+        the extent each one requires:
       </p>
       <DocumentTable
         caption="Nexus providers"
@@ -229,79 +238,103 @@ export default function PrivacyEnPage() {
         rows={PROVIDERS}
       />
       <p>
-        What the agent reads through the connector goes to the assistant the
-        agency connects, under its account, as explained above.
+        Information the agent accesses through the connector is transmitted to
+        the assistant the agency connects, under its own account, as described
+        in section 6.
       </p>
 
-      <h2>Where it is stored</h2>
+      <h2>8. Storage and international transfer</h2>
       <p>
-        On Convex servers, in the United States. The agency authorizes that
-        storage outside Colombia in the Terms of Use. The desktop app also
-        stores on the computer its settings, the session, update logs and, on
-        the owner’s computer, the agency’s documents folder, which Nexus keeps
-        as a copy.
+        Data is stored on Convex servers located in the United States. The
+        agency authorizes this storage outside Colombia in the Terms of Use.
       </p>
-
-      <h2>How it is protected</h2>
       <p>
-        Communications are encrypted and each person signs in with their own
-        user and permissions. Passwords are stored as hashes, linked email
-        account passwords encrypted, and the vault is encrypted on the computer
-        before it leaves. If a security incident affects an agency’s data, MAIN
-        informs the agency’s owner within 72 hours of becoming aware of it.
+        The desktop application also stores on the computer its settings, the
+        session and update logs. On the computer of the agency’s owner it also
+        stores the agency’s documents folder, which Nexus maintains as a copy.
       </p>
 
-      <h2>How long it is kept</h2>
+      <h2>9. Security measures</h2>
+      <p>
+        Communications are encrypted and each user signs in with their own
+        account and permissions. Passwords are stored as hashes; linked email
+        account passwords, encrypted; and the vault is encrypted on the computer
+        before it is sent.
+      </p>
+      <p>
+        If a security incident affects an agency’s data, MAIN will inform the
+        agency’s owner within seventy-two (72) hours of becoming aware of it.
+      </p>
+
+      <h2>10. Retention and validity of the databases</h2>
+      <p>Data is retained for the following periods:</p>
       <ul>
         <li>
-          While the agency uses Nexus. Whoever has permission deletes records
-          from the app; what is deleted in Nexus is also removed from the
-          documents folder.
+          Agency data, for as long as the agency uses Nexus. Users with the
+          corresponding permission may delete records from the application; what
+          is deleted in Nexus is also removed from the documents folder.
         </li>
         <li>
-          During a suspension or after termination, thirty calendar days to
-          export it. It is then deleted.
+          During a suspension or after termination of the service, thirty (30)
+          calendar days, so that the agency may export it. After that period, it
+          is deleted.
         </li>
-        <li>App error and tool failure logs, thirty days.</li>
+        <li>Error and tool failure logs, thirty (30) days.</li>
         <li>
-          Agent file links, thirty minutes. Connection codes and requests, ten
-          minutes.
+          Agent file links, thirty (30) minutes. Connection codes and requests,
+          ten (10) minutes.
+        </li>
+      </ul>
+      <p>
+        Accordingly, each agency’s database remains in force for as long as the
+        agency uses Nexus and for up to thirty (30) calendar days after
+        termination of the service.
+      </p>
+
+      <h2>11. This site</h2>
+      <p>
+        This site does not use cookies, analytics or third-party services. It
+        only stores the chosen theme (light or dark) in the browser. It is
+        hosted by Vercel.
+      </p>
+
+      <h2>12. Rights of data subjects</h2>
+      <p>Under Law 1581 of 2012, the data subject has the right to:</p>
+      <ul>
+        <li>Access, update and rectify their data.</li>
+        <li>Request proof of the authorization granted.</li>
+        <li>Be informed of how their data has been used.</li>
+        <li>
+          Request deletion of their data or revoke the authorization, when there
+          is no legal or contractual duty to retain it.
+        </li>
+        <li>
+          File complaints with Colombia’s Superintendence of Industry and
+          Commerce.
         </li>
       </ul>
 
-      <h2>This site</h2>
-      <p>
-        This site uses no cookies, analytics or third-party services. It only
-        stores the chosen theme (light or dark) in the browser. It is served by
-        Vercel.
-      </p>
-
-      <h2>Your rights</h2>
-      <p>
-        Under Law 1581 of 2012, you can access, update and correct your data;
-        ask for it to be deleted or revoke your authorization when there is no
-        legal or contractual duty to keep it; ask for proof of the
-        authorization; know how it has been used; and file a complaint with
-        Colombia’s Superintendence of Industry and Commerce.
-      </p>
+      <h2>13. Procedure for inquiries and claims</h2>
       <ul>
         <li>
-          <strong>If you use Nexus:</strong> write to{" "}
-          <SupportEmailLink subject="Privacy" /> from your account’s email.
-          Inquiries are answered within ten business days and claims within
-          fifteen, as the law requires. You can change your name and photo in
-          the app, in «Tu perfil» (Your profile).
+          <strong>Nexus users:</strong> the data subject must write to{" "}
+          <SupportEmailLink subject="Privacy" /> from the email address
+          associated with their account. Inquiries are answered within a maximum
+          of ten (10) business days and claims within a maximum of fifteen (15)
+          business days, as required by law. Name and profile photo can be
+          changed directly in the application, under «Tu perfil» (Your profile).
         </li>
         <li>
-          <strong>If you are a client of an agency:</strong> the agency decides
-          about your data. Contact the agency.
+          <strong>Clients of an agency:</strong> the agency is the data
+          controller for their data. The data subject must address their inquiry
+          or claim to that agency.
         </li>
       </ul>
 
-      <h2>Changes</h2>
+      <h2>14. Amendments</h2>
       <p>
-        If this policy changes, the new version is published on this page with
-        its number and date.
+        Any amendment to this policy will be published on this page, with its
+        version number and effective date.
       </p>
     </DocumentPage>
   );

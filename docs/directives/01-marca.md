@@ -173,6 +173,10 @@ Un texto de Nexus dice exactamente qué es o qué va a pasar, con las palabras
 de una agencia de seguros en Colombia.
 
 - **Se tutea.** «Conecta tu agente», no «Conecte su agente» ni «Conectá».
+  Excepción: los documentos legales (`/privacidad`, `/terminos`) se
+  escriben en tercera persona y en registro formal, con términos definidos
+  («MAIN», «el titular») y las cifras en letras y números («diez (10) días
+  hábiles»), como el Acuerdo de uso (decisión del dueño, 2026-11-26).
 - **Claro antes que solemne.** No se busca sonar formal; se busca que no
   haya que adivinar.
 - **Concreto antes que grandioso.** «Cada renovación tiene un responsable y

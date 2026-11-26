@@ -145,7 +145,10 @@ Son del dueño del producto. Nadie las resuelve por su cuenta; se preguntan.
 A 2026-11-10 no queda ninguna abierta. Las últimas se cerraron así:
 
 - `/privacidad`, aprobada el 2026-10-21 (versión 2 el 2026-11-10: el
-  agente puede ser otro asistente compatible); `/terminos` es el Acuerdo de
+  agente puede ser otro asistente compatible; versión 3 el 2026-11-26:
+  redacción formal en tercera persona, título «Política de privacidad y
+  tratamiento de datos personales», teléfono del responsable y vigencia de
+  las bases de datos, `docs/plans/2026-11-26-privacidad-redaccion-formal-design.md`); `/terminos` es el Acuerdo de
   uso de `nexus-app`, reproducido fiel (`03` §3). Se recomienda una
   revisión legal de las dos.
 - El formulario de acceso pide correo y nombre de la agencia, y no se

@@ -10,6 +10,11 @@ export const CONTROLLER = {
   name: "MAIN Módulos, Aplicaciones e Innovación S.A.S.",
   nit: "901.510.461-9",
   address: "Carrera 7 B n.º 123-46, Bogotá D.C., Colombia",
+  /**
+   * Lo dio el dueño el 2026-11-26 para la política (Decreto 1377, art. 13).
+   * Con espacios de no separación: el número no se parte entre dos líneas.
+   */
+  phone: "+57\u00a0319\u00a0719\u00a01842",
 } as const;
 
 /**
@@ -17,13 +22,13 @@ export const CONTROLLER = {
  * y las dos páginas (`/privacidad` y `/en/privacy`) en el mismo cambio.
  */
 export const PRIVACY_POLICY = {
-  version: 2,
+  version: 3,
   /** Fecha de negocio, `AAAA-MM-DD`: la del día en que se publica. */
-  effectiveDate: "2026-11-10",
+  effectiveDate: "2026-11-26",
 } as const;
 
 /** La versión de `nexus-app` para la que se escribió la guía del conector. */
-export const CONNECTOR_GUIDE_APP_VERSION = "0.68.3";
+export const CONNECTOR_GUIDE_APP_VERSION = "0.85.0";
 
 /** Una fecha de negocio (`AAAA-MM-DD`) escrita en el idioma de la página. */
 export function formatLegalDate(date: string, locale: "es-CO" | "en-US") {

@@ -68,7 +68,7 @@ queda qué existe y para qué.
 | `/agente` y `/en/agent` | La guía del conector: cómo se conecta Claude a Nexus, qué hace el agente y cómo se desconecta. | La documentación pública que exige el directorio de Claude. Con traducción (`00` §6). |
 | `/seguridad` | Cómo se guardan los datos, la bóveda, permisos y bitácora, descrito con el mecanismo real. | Sin sellos ni adjetivos (`02` §7). |
 | `/precios` | Los planes, la implementación acompañada y las preguntas frecuentes. | Cifras de `lib/pricing.ts` (`02` §6). |
-| `/privacidad` y `/en/privacy` | La política de privacidad. | El texto lo aprueba el dueño; no se inventa. Con traducción (`00` §6). |
+| `/privacidad` y `/en/privacy` | La política de privacidad y tratamiento de datos personales. | El texto lo aprueba el dueño; no se inventa. Con traducción (`00` §6). |
 | `/terminos` | El Acuerdo de uso de Nexus, el que acepta el propietario de cada agencia. | Copia fiel de `nexus-app/src/shared/legal/agency-agreement.ts` (decidido el 2026-11-10); versión y fecha en `AGENCY_AGREEMENT` (`lib/legal.ts`). Un cambio allá se copia aquí en el mismo commit. Sin traducción. |
 
 ### 3.1 Cada página
