@@ -29,7 +29,7 @@ components/
   ui/                   primitivos de shadcn, copiados de nexus-app
   site/                 lo que se repite entre páginas: cabecera, pie, tema
   app-replica/          pantallas de Nexus reproducidas con fidelidad (04 §7)
-  <página>/             las piezas de una sola página (home/, solicitar-acceso/)
+  <página>/             las piezas de una sola página (home/, descargar/, solicitar-acceso/)
 content/manual/         el manual: registro, categorías, capturas y un .tsx por artículo (§3.2)
 lib/
   site.ts               direcciones y nombre del sitio; única fuente
@@ -62,7 +62,8 @@ queda qué existe y para qué.
 |---|---|---|
 | `/` | La landing: qué es Nexus, para quién, cómo trabaja con el agente, y los llamados a la acción. | Dos llamados: **«Solicitar acceso»** (principal) e **«Iniciar sesión»** (a `APP_URL`, en la cabecera, en el hero y en el cierre), para quien ya tiene una agencia. |
 | `/solicitar-acceso` | El formulario de la beta cerrada y su confirmación. | §8. |
-| `/descargar` | Bajar el instalador de la última versión. | §5. |
+| `/nexus-one` | Nexus One: qué es, sus módulos de hoy y cómo se empieza. | `docs/plans/2026-11-27-nexus-one-design.md`. Textos de `02` §10. Sin precios. |
+| `/descargar` | Descargar el instalador de la última versión de Nexus y de Nexus One. | §5. Un bloque por producto (`#nexus`, `#nexus-one`). |
 | `/ayuda` | Redirige a `/manual` (307). | La enlaza la app: el botón «Ayuda» y el mensaje de la invitación (`nexus-app/src/shared/help.ts`). Decidido el 2026-11-10; la redirección vive en `next.config.ts`. |
 | `/manual` y `/manual/<categoría>/<artículo>` | El manual para personas. | §3.2. |
 | `/agente` y `/en/agent` | La guía del conector: cómo se conecta Claude a Nexus, qué hace el agente y cómo se desconecta. | La documentación pública que exige el directorio de Claude. Con traducción (`00` §6). |
@@ -165,7 +166,8 @@ planeada.
 ## 5. Descarga
 
 Los instaladores se publican en un repositorio público de GitHub
-(`RELEASES_REPO`). La página de descarga:
+(`RELEASES_REPO`; los de Nexus One, en `ONE_RELEASES_REPO`). La página de
+descarga hace lo mismo con los dos (`getLatestRelease(product)`):
 
 - Lee la última versión de `latest.yml`, el archivo que electron-builder
   publica con cada versión y que la app instalada usa para actualizarse
@@ -230,6 +232,8 @@ definición.
 | `NEXT_PUBLIC_APP_URL` | build y servidor | La dirección de la app web. Por defecto `https://app.n3xus.cloud` (publicada desde `nexus-app` 0.22.0). Definida vacía = sin «Iniciar sesión». |
 | `NEXT_PUBLIC_API_URL` | build y servidor | El backend de `nexus-app`. Vacía = el formulario avisa que las solicitudes no están abiertas. |
 | `NEXUS_RELEASES_REPO` | servidor | `propietario/repo` de los instaladores. |
+| `NEXT_PUBLIC_ONE_APP_URL` | build y servidor | La web de Nexus One. Por defecto `https://one.n3xus.cloud`. Definida vacía = sin «Inicia sesión» de Nexus One. |
+| `NEXUS_ONE_RELEASES_REPO` | servidor | `propietario/repo` de los instaladores de Nexus One. Por defecto `JuanCMH/nexus-one-releases`. |
 
 - El molde está en `.env.example`. En local no hace falta ninguna.
 - Se despliega en **Vercel**, un proyecto propio para este repo. Las
@@ -246,8 +250,10 @@ el nombre de su agencia en `/solicitar-acceso`.
 **El contrato con `nexus-app`** (el endpoint se construye allá, con sus
 reglas; a 2026-10-11 aún no existe):
 
-- `POST <API_URL>/access-requests`, con cuerpo JSON `{ email, agencyName,
-  website }`. `website` es el campo trampa: si llega con contenido, la
+- `POST <API_URL>/access-requests`, con cuerpo JSON `{ email, product,
+  agencyName, website }`. `product` es `"nexus"` o `"one"`; con `"one"`,
+  `agencyName` lleva el nombre del proyecto. Las dos van al backend de
+  `nexus-app` (decidido el 2026-11-27). `website` es el campo trampa: si llega con contenido, la
   solicitud se descarta sin avisar.
 - Responde con un 2xx tanto a una solicitud nueva como a una repetida: no
   revela si un correo ya estaba. `429` cuando se pasa el límite de
@@ -255,7 +261,9 @@ reglas; a 2026-10-11 aún no existe):
 
 **En el sitio:**
 
-- Pide correo y nombre de la agencia, y nada más (decidido el 2026-11-10).
+- Pide el producto, el correo y el nombre de la agencia o del proyecto, y
+  nada más (decidido el 2026-11-10; el producto entró el 2026-11-27).
+  `?producto=one` llega con Nexus One elegido.
 - El formulario es nativo, sin librería, y enseña cuatro estados: enviando,
   recibida, error y demasiados intentos.
 - Sin `API_URL` **no finge**: el botón queda desactivado y un aviso dice

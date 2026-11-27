@@ -33,13 +33,14 @@ No es la aplicación. No tiene sesión, ni backend, ni datos de ninguna
 agencia. Su trabajo es explicar con verdad qué es Nexus y llevar a quien lo
 lee a solicitar acceso o a iniciar sesión.
 
-## 3. Los tres repositorios de Nexus
+## 3. Los repositorios de Nexus
 
 | Repo | Qué es | Dónde se publica |
 |---|---|---|
 | `nexus-app` | El producto entero: app de escritorio (Electron), app web (la misma interfaz compilada para navegador) y el backend en Convex, que incluye el conector del agente (MCP). | Instaladores en GitHub · web en `app.n3xus.cloud` · backend en Convex |
 | `nexus-site` (este) | Landing, manual, descarga. | `n3xus.cloud` y `www`, en Vercel |
 | `nexus-app-releases` | Solo los instaladores publicados; lo leen las apps instaladas para actualizarse. | GitHub (público) |
+| `nexus-one` | **Nexus One**, la versión general de Nexus (desde el 2026-11-23): proyectos con módulos, para personas, familias y empresas. Escritorio, web y su propio backend en Convex. De él solo se lee, como de `nexus-app` (`02` §10). | Instaladores en `nexus-one-releases` · web en `one.n3xus.cloud` |
 
 En disco viven juntos en `~/work/nexus/`.
 
@@ -69,7 +70,10 @@ tiene su propia política de seguridad y se publica sin tocar al otro.
 Lo que el sitio sabe de la app es, y solo es: la dirección de «Iniciar
 sesión» (`APP_URL`), la del backend que recibe las solicitudes de acceso
 (`API_URL`), el repositorio de instaladores (`RELEASES_REPO`) y lo que
-`02-producto.md` dice del producto.
+`02-producto.md` dice del producto. De Nexus One, lo mismo: su web
+(`ONE_APP_URL`, `one.n3xus.cloud`), su repositorio de instaladores
+(`ONE_RELEASES_REPO`) y `02` §10. Sus solicitudes de acceso llegan al mismo
+`API_URL` (`03` §8).
 
 ## 4. Stack oficial
 
@@ -142,7 +146,7 @@ Cómo se escribe está en `01-marca.md` §6.
 
 Son del dueño del producto. Nadie las resuelve por su cuenta; se preguntan.
 
-A 2026-11-10 no queda ninguna abierta. Las últimas se cerraron así:
+A 2026-11-27 no queda ninguna abierta. Las últimas se cerraron así:
 
 - `/privacidad`, aprobada el 2026-10-21 (versión 2 el 2026-11-10: el
   agente puede ser otro asistente compatible; versión 3 el 2026-11-26:
@@ -155,6 +159,11 @@ A 2026-11-10 no queda ninguna abierta. Las últimas se cerraron así:
   amplía (`03` §8).
 - El relato del nombre está confirmado (`01` §1).
 - GSAP sigue fuera mientras `motion` baste (§4).
+- Nexus One en el sitio (2026-11-27,
+  `docs/plans/2026-11-27-nexus-one-design.md`): página propia
+  (`/nexus-one`), descarga en `/descargar`, mismo formulario de acceso con
+  el producto, sin precios por ahora; el sitio sigue en medianoche y zafiro
+  y el violeta de Nexus One solo aparece en su icono (`01` §4.1).
 - Del manual y la landing (2026-11-10): cómo se dice la supervisión del
   agente (`02` §3.5), cualquier asistente (`02` §3.5), las comisiones
   (`02` §7), la guía `/agente` a la 0.68.3 y `/ayuda`, que redirige a

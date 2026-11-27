@@ -6,14 +6,14 @@ import { API_URL } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Solicitar acceso a la beta",
   description:
-    "Nexus está en beta cerrada para agencias y corredores de seguros en Colombia. Deja tu correo y el nombre de tu agencia para solicitar un código de activación.",
+    "Nexus y Nexus One están en beta cerrada. Deja tu correo, el producto y el nombre de tu agencia o tu proyecto para solicitar un código de activación.",
   ...pageMetadata("/solicitar-acceso"),
 };
 
 const NEXT_STEPS = [
   "Revisamos tu solicitud",
   "Si hay cupo, te enviamos un código de activación de un solo uso",
-  "Instalas Nexus en Windows y creas tu agencia con ese código",
+  "Instalas Nexus o Nexus One en Windows, o entras desde el navegador, y creas tu agencia o tu proyecto con ese código",
 ] as const;
 
 export default function AccessRequestPage() {
@@ -29,8 +29,9 @@ export default function AccessRequestPage() {
             Solicita acceso a la beta
           </h1>
           <p className="mt-4 max-w-md text-lg leading-relaxed text-muted-foreground">
-            Nexus está en beta cerrada: crear una agencia exige un código de
-            activación. Déjanos tu correo y el nombre de tu agencia.
+            Nexus y Nexus One están en beta cerrada: crear una agencia o un
+            proyecto exige un código de activación. Déjanos tu correo, el
+            producto y el nombre de tu agencia o tu proyecto.
           </p>
           <ol className="mt-10 max-w-md divide-y divide-border/60 border-y border-border/60">
             {NEXT_STEPS.map((step, index) => (

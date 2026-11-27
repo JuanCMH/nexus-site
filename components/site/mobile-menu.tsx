@@ -20,7 +20,7 @@ export function MobileMenu({ appUrl }: { appUrl: string }) {
   }, [open]);
 
   return (
-    <div className="lg:hidden">
+    <div className="xl:hidden">
       <Button
         type="button"
         variant="ghost"

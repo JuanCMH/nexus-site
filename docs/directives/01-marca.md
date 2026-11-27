@@ -27,6 +27,12 @@ escudo de Zeus»; eso es la *égida* (Aegis), no Nexus, y no se repite.
 Cuando hace falta distinguir superficies, se dice **«Nexus para escritorio»**
 y **«Nexus en la web»**. Es el mismo producto con los mismos datos.
 
+**Nexus One** es otro producto: la versión general de Nexus, para personas,
+familias y empresas (`02` §10). Se escribe así, con las dos mayúsculas y
+separado; no «NexusOne», «Nexus 1» ni «One» a secas. Sin calificativo,
+«Nexus» es el de las agencias de seguros; donde aparecen los dos, se dice
+«Nexus, para agencias de seguros» y «Nexus One».
+
 ## 2. Qué es y qué promete
 
 **Nexus es el sistema de registro de una agencia de seguros**: clientes,
@@ -136,6 +142,11 @@ rejillas tenues. Tres límites:
 - **Solo medianoche, zafiro y cyan.** Nunca morado, nunca un arcoíris.
 - **Esmeralda y ámbar no iluminan nada**: siguen significando estado.
 - **Nunca sobre el logo** ni dentro de una réplica de la app.
+
+Nexus One usa en su app un acento violeta (amatista, `#6d45e0`) y un icono
+violeta. En el sitio, **solo el icono** lo lleva (`public/brand/nexus-one-icon-256.png`,
+en `/descargar`): `/nexus-one` va en medianoche y zafiro como el resto
+(decidido por el dueño el 2026-11-27).
 
 Las utilidades (`stage-glow`, `stage-grid`, `stage-edge`) están en
 `app/globals.css`; no se escribe un degradado a mano en un componente.

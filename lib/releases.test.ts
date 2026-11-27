@@ -4,7 +4,7 @@ import {
   formatReleaseDate,
   parseLatestRelease,
 } from "@/lib/releases";
-import { RELEASES_URL } from "@/lib/site";
+import { ONE_RELEASES_URL, RELEASES_URL } from "@/lib/site";
 
 // El `latest.yml` de la 0.22.1, tal como lo publica electron-builder.
 const manifest = `version: 0.22.1
@@ -24,6 +24,25 @@ describe("parseLatestRelease", () => {
       publishedAt: "2026-10-13T02:36:49.172Z",
       installerUrl: `${RELEASES_URL}/download/v0.22.1/nexus-app-0.22.1-setup.exe`,
       installerBytes: 140021669,
+    });
+  });
+
+  test("el instalador de Nexus One sale de su propio repositorio", () => {
+    // El `latest.yml` de nexus-one 0.1.2.
+    const one = `version: 0.1.2
+files:
+  - url: nexus-one-0.1.2-setup.exe
+    sha512: mAYZ3TMkooOoqpFctIqMoLxaJghPLSenwbMPlMaVKa1iugPUr0Ma1FffhKPiZw3u/uDNQhw3VUGe9RvFb8QxSw==
+    size: 121289730
+path: nexus-one-0.1.2-setup.exe
+sha512: mAYZ3TMkooOoqpFctIqMoLxaJghPLSenwbMPlMaVKa1iugPUr0Ma1FffhKPiZw3u/uDNQhw3VUGe9RvFb8QxSw==
+releaseDate: '2026-11-27T13:06:28.469Z'
+`;
+    expect(parseLatestRelease(one, "one")).toEqual({
+      version: "0.1.2",
+      publishedAt: "2026-11-27T13:06:28.469Z",
+      installerUrl: `${ONE_RELEASES_URL}/download/v0.1.2/nexus-one-0.1.2-setup.exe`,
+      installerBytes: 121289730,
     });
   });
 

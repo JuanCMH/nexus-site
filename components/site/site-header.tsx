@@ -17,7 +17,7 @@ export function SiteHeader() {
         >
           <NexusWordmark className="h-4 w-auto" />
         </Link>
-        <nav aria-label="Principal" className="hidden lg:block">
+        <nav aria-label="Principal" className="hidden xl:block">
           <ul className="flex items-center gap-4 whitespace-nowrap xl:gap-6">
             {NAV_LINKS.map((link) => (
               <li key={link.href}>
@@ -34,11 +34,11 @@ export function SiteHeader() {
         <div className="ml-auto flex items-center gap-2">
           <ThemeToggle />
           {APP_URL ? (
-            <Button asChild variant="ghost" className="hidden lg:inline-flex">
+            <Button asChild variant="ghost" className="hidden xl:inline-flex">
               <a href={APP_URL}>Iniciar sesión</a>
             </Button>
           ) : null}
-          <Button asChild className="max-lg:h-11">
+          <Button asChild className="max-xl:h-11">
             <Link href="/solicitar-acceso">Solicitar acceso</Link>
           </Button>
           <MobileMenu appUrl={APP_URL} />

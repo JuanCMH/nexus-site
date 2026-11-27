@@ -7,7 +7,8 @@
 >
 > **Corte: `nexus-app` 0.22.0, 2026-10-12; precios, 2026-10-14; el menú
 > (§3), la cuenta (§3.4), dónde se usa (§4) y lo que hace el agente
-> (§3.5), 0.51.0, 2026-10-29; §3 y el manual, 0.68.3, 2026-11-10.** El
+> (§3.5), 0.51.0, 2026-10-29; §3 y el manual, 0.68.3, 2026-11-10; Nexus
+> One (§10), `nexus-one` 0.1.2, 2026-11-27.** El
 > producto cambia cada semana.
 > Antes de publicar una afirmación concreta (una función, un requisito, una
 > cifra), se comprueba contra la versión publicada de la app; si ya no es
@@ -370,3 +371,34 @@ En `nexus-app` (`~/work/nexus/nexus-app`), solo para leer:
 - `apps/mcp/manual/manual.md` y `flows/`: lo que hace el agente, paso a paso.
 - `src/shared/agent/release-notes.ts`: qué cambió en cada versión.
 - `docs/directives/03-reglas-interfaz.md` §0.7: el vocabulario.
+
+## 10. Nexus One
+
+**Corte: `nexus-one` 0.1.2 (`7e74c18`), 2026-11-27.** Comprobado en su
+README, `docs/plans/2026-11-23-proyectos-y-modulos-design.md`,
+`src/shared/projects/modules.ts`, `src/shared/tasks/tasks.ts`,
+`src/shared/mail/mail.ts` y `electron-builder.yml`. Lo que aquí no está no
+se afirma de Nexus One, aunque Nexus (§1–§9) lo tenga.
+
+**En una frase:** la versión general de Nexus, para personas, familias y
+empresas: cada proyecto tiene habilitados los módulos que necesita, y los
+módulos irán creciendo. Es un producto aparte, con su repo, su backend, sus
+cuentas y sus instaladores.
+
+| Tema | Qué se puede afirmar |
+|---|---|
+| **Proyectos** | Todo cuelga de un proyecto (no hay agencias). Roles: Propietario, Administrador y Miembro. Crear un proyecto gasta un código de activación; entrar a uno, una invitación de un solo uso, con rol y caducidad, que da el propietario o un administrador. |
+| **Módulos** | Hoy tres: **Tareas**, **Correos** y **Accesos**. Un proyecto nace sin ninguno. Los habilita soporte, no la app ni el propietario. Se dice que se sumarán más, sin nombrar cuáles ni cuándo. |
+| **Tareas** | Responsable, fecha límite, pasos, conversación e historial. Estados: «Por hacer», «En espera», «Hecha» y «Descartada». |
+| **Correos** | Se vincula una cuenta con una contraseña de aplicación, que se guarda cifrada. Los correos se leen en vivo. El agente propone correos («Por revisar») y solo una persona los envía. |
+| **Accesos** | Las claves se cifran en el computador de quien las guarda; al servidor solo llega lo cifrado y el agente no las ve. Propietario y administradores tienen todos los accesos del proyecto. La bóveda se cierra si pasa un tiempo sin uso. |
+| **Agente** | Conector MCP con OAuth, como Nexus: Claude u otro asistente compatible. La conexión la aprueba un administrador del proyecto. Es un miembro más y solo usa los módulos habilitados (tareas y correos). |
+| **Avisos** | Tarea asignada, mensaje en una tarea propia y correo propuesto por el agente: notificación del sistema en Windows y aviso push en la web instalada. |
+| **Dónde se usa** | Windows (instalador de un clic, se actualiza solo, notificaciones y arranque con el computador) y la web en `one.n3xus.cloud`, que se instala en el celular con barra inferior. Instalador sin firmar. |
+| **Cuenta** | La misma autenticación de Nexus: segundo factor opcional. |
+| **Estado** | Beta cerrada. Las solicitudes de acceso usan el formulario de Nexus (`03` §8). Sin precios publicados. |
+
+**Lo que no se afirma de Nexus One:** módulos que aún no existen; precios,
+planes o gratuidad; que el propietario activa los módulos; IA incluida; Mac
+o tiendas de aplicaciones; que trae clientes, pólizas, flujos, portales o
+cualquier otra pantalla de Nexus; que es «para agencias»; prueba social.

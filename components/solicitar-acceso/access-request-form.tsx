@@ -1,12 +1,28 @@
 "use client";
 
 import { RiCheckLine } from "@remixicon/react";
-import { type FormEvent, useState } from "react";
+import { type FormEvent, useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
 type Status = "idle" | "sending" | "received" | "error" | "too-many";
+
+/** Los dos productos a los que se pide acceso (docs/directives/03-reglas-sitio.md §8). */
+type Product = "nexus" | "one";
+
+const PRODUCTS: readonly {
+  value: Product;
+  label: string;
+  nameLabel: string;
+}[] = [
+  {
+    value: "nexus",
+    label: "Nexus, para agencias de seguros",
+    nameLabel: "Nombre de la agencia",
+  },
+  { value: "one", label: "Nexus One", nameLabel: "Nombre del proyecto" },
+];
 
 const MESSAGES: Record<"error" | "too-many", string> = {
   error:
@@ -24,6 +40,15 @@ const MESSAGES: Record<"error" | "too-many", string> = {
 export function AccessRequestForm({ apiUrl }: { apiUrl: string }) {
   const [status, setStatus] = useState<Status>("idle");
   const [sentTo, setSentTo] = useState("");
+  const [product, setProduct] = useState<Product>("nexus");
+
+  // `/solicitar-acceso?producto=one` llega desde /nexus-one con Nexus One
+  // elegido. Se lee al montar para que la página siga siendo estática.
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("producto") === "one") {
+      setProduct("one");
+    }
+  }, []);
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -38,7 +63,8 @@ export function AccessRequestForm({ apiUrl }: { apiUrl: string }) {
       const response = await fetch(`${apiUrl}/access-requests`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, agencyName, website }),
+        // `agencyName` guarda también el nombre del proyecto de Nexus One.
+        body: JSON.stringify({ email, product, agencyName, website }),
       });
       if (response.status === 429) return setStatus("too-many");
       if (!response.ok) return setStatus("error");
@@ -76,6 +102,25 @@ export function AccessRequestForm({ apiUrl }: { apiUrl: string }) {
       className="self-start rounded-lg border bg-card p-6"
     >
       <div className="grid gap-5">
+        <fieldset className="grid gap-2">
+          <legend className="mb-2 text-sm font-medium">Producto</legend>
+          {PRODUCTS.map((option) => (
+            <label
+              key={option.value}
+              className="flex min-h-11 cursor-pointer items-center gap-3 rounded-md border px-3 text-sm has-checked:border-nexus-sapphire/40 has-checked:bg-nexus-sapphire/5 has-focus-visible:ring-[3px] has-focus-visible:ring-ring/50"
+            >
+              <input
+                type="radio"
+                name="product"
+                value={option.value}
+                checked={product === option.value}
+                onChange={() => setProduct(option.value)}
+                className="size-4 accent-nexus-sapphire outline-none"
+              />
+              {option.label}
+            </label>
+          ))}
+        </fieldset>
         <div className="grid gap-2">
           <Label htmlFor="access-email">Correo</Label>
           <Input
@@ -89,7 +134,9 @@ export function AccessRequestForm({ apiUrl }: { apiUrl: string }) {
           />
         </div>
         <div className="grid gap-2">
-          <Label htmlFor="access-agency">Nombre de la agencia</Label>
+          <Label htmlFor="access-agency">
+            {PRODUCTS.find((option) => option.value === product)?.nameLabel}
+          </Label>
           <Input
             id="access-agency"
             name="agencyName"

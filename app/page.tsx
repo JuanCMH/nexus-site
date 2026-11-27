@@ -4,6 +4,7 @@ import { ClosingSection } from "@/components/home/closing-section";
 import { FlowsVaultSection } from "@/components/home/flows-vault-section";
 import { HeroSection } from "@/components/home/hero-section";
 import { ModulesSection } from "@/components/home/modules-section";
+import { NexusOneSection } from "@/components/home/nexus-one-section";
 import { SolvesSection } from "@/components/home/solves-section";
 import { WorkScene } from "@/components/home/work-scene";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -23,6 +24,7 @@ export default function HomePage() {
       <SolvesSection />
       <ModulesSection />
       <FlowsVaultSection />
+      <NexusOneSection />
       <ClosingSection />
     </>
   );

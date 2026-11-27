@@ -1,6 +1,25 @@
-import { RELEASES_MANIFEST_URL, RELEASES_URL } from "@/lib/site";
+import {
+  ONE_RELEASES_MANIFEST_URL,
+  ONE_RELEASES_URL,
+  RELEASES_MANIFEST_URL,
+  RELEASES_URL,
+} from "@/lib/site";
 
-/** La última versión publicada de Nexus para Windows. */
+/** Los dos productos con instalador: Nexus y Nexus One. */
+export type Product = "nexus" | "one";
+
+/** Dónde publica cada producto sus versiones y su `latest.yml`. */
+const RELEASES: Record<Product, { url: string; manifestUrl: string }> = {
+  nexus: { url: RELEASES_URL, manifestUrl: RELEASES_MANIFEST_URL },
+  one: { url: ONE_RELEASES_URL, manifestUrl: ONE_RELEASES_MANIFEST_URL },
+};
+
+/** La página de versiones publicadas de un producto. */
+export function releasesUrl(product: Product): string {
+  return RELEASES[product].url;
+}
+
+/** La última versión publicada de un producto para Windows. */
 export type LatestRelease = {
   /** Sin la «v»: `0.22.0`. */
   version: string;
@@ -23,7 +42,10 @@ function topLevelValue(manifest: string, key: string): string | null {
  * instalador `*-setup.exe` sin rutas; cualquier otra forma devuelve `null` y
  * la página cae al enlace de las versiones publicadas.
  */
-export function parseLatestRelease(manifest: unknown): LatestRelease | null {
+export function parseLatestRelease(
+  manifest: unknown,
+  product: Product = "nexus",
+): LatestRelease | null {
   if (typeof manifest !== "string") return null;
 
   const version = topLevelValue(manifest, "version");
@@ -40,7 +62,7 @@ export function parseLatestRelease(manifest: unknown): LatestRelease | null {
   return {
     version,
     publishedAt,
-    installerUrl: `${RELEASES_URL}/download/v${version}/${file}`,
+    installerUrl: `${RELEASES[product].url}/download/v${version}/${file}`,
     installerBytes: Number(size[1]),
   };
 }
@@ -50,13 +72,15 @@ export function parseLatestRelease(manifest: unknown): LatestRelease | null {
  * (docs/directives/03-reglas-sitio.md §5). Si GitHub no responde o responde
  * otra cosa, `null`: nunca lanza.
  */
-export async function getLatestRelease(): Promise<LatestRelease | null> {
+export async function getLatestRelease(
+  product: Product = "nexus",
+): Promise<LatestRelease | null> {
   try {
-    const response = await fetch(RELEASES_MANIFEST_URL, {
+    const response = await fetch(RELEASES[product].manifestUrl, {
       next: { revalidate: 3600 },
     });
     if (!response.ok) return null;
-    return parseLatestRelease(await response.text());
+    return parseLatestRelease(await response.text(), product);
   } catch {
     return null;
   }

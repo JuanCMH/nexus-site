@@ -1,5 +1,12 @@
 import type { LatestRelease } from "@/lib/releases";
-import { APP_URL, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
+import {
+  APP_URL,
+  ONE_APP_URL,
+  ONE_DESCRIPTION,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_URL,
+} from "@/lib/site";
 
 // Solo lo que es verdad (docs/directives/03-reglas-sitio.md §4): sin
 // valoraciones ni reseñas. Los precios entran como `offers` cuando se abra
@@ -55,6 +62,34 @@ export function softwareApplication(release?: LatestRelease | null) {
     inLanguage: "es-CO",
     publisher: { "@id": ORGANIZATION_ID },
     ...(APP_URL ? { sameAs: APP_URL } : {}),
+    ...(release
+      ? {
+          softwareVersion: release.version,
+          datePublished: release.publishedAt,
+          downloadUrl: release.installerUrl,
+        }
+      : {}),
+  };
+}
+
+/**
+ * Nexus One, en /nexus-one. Windows y la web; el celular es la web instalada
+ * y no se declara aparte (docs/directives/02-producto.md §10).
+ */
+export function oneSoftwareApplication(release?: LatestRelease | null) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "@id": `${SITE_URL}/nexus-one#software`,
+    name: "Nexus One",
+    description: ONE_DESCRIPTION,
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Windows, Web",
+    url: `${SITE_URL}/nexus-one`,
+    installUrl: `${SITE_URL}/descargar#nexus-one`,
+    inLanguage: "es-CO",
+    publisher: { "@id": ORGANIZATION_ID },
+    ...(ONE_APP_URL ? { sameAs: ONE_APP_URL } : {}),
     ...(release
       ? {
           softwareVersion: release.version,

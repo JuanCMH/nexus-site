@@ -47,6 +47,27 @@ export const RELEASES_URL = `https://github.com/${RELEASES_REPO}/releases`;
 export const RELEASES_MANIFEST_URL = `${RELEASES_URL}/latest/download/latest.yml`;
 
 /**
+ * Nexus One, la versión general de Nexus, sale de su propio repo
+ * (`nexus-one`): su web y sus instaladores son otros
+ * (docs/directives/02-producto.md §10). Definida vacía, el sitio no enseña
+ * su «Iniciar sesión».
+ */
+export const ONE_APP_URL = stripTrailingSlash(
+  process.env.NEXT_PUBLIC_ONE_APP_URL ?? "https://one.n3xus.cloud",
+);
+
+export const ONE_DESCRIPTION =
+  "Nexus One es la versión general de Nexus, para personas, familias y empresas: cada proyecto tiene habilitados los módulos que necesita. Hoy, tareas, correos y accesos, con el agente que conectas tú.";
+
+/** El repositorio público con los instaladores de Nexus One. */
+export const ONE_RELEASES_REPO =
+  process.env.NEXUS_ONE_RELEASES_REPO ?? "JuanCMH/nexus-one-releases";
+
+export const ONE_RELEASES_URL = `https://github.com/${ONE_RELEASES_REPO}/releases`;
+
+export const ONE_RELEASES_MANIFEST_URL = `${ONE_RELEASES_URL}/latest/download/latest.yml`;
+
+/**
  * La TRM oficial, que la Superintendencia Financiera publica en datos
  * abiertos. Se lee en el servidor para dar los precios también en pesos
  * (docs/directives/03-reglas-sitio.md §5.1). Llegan las tres más recientes
