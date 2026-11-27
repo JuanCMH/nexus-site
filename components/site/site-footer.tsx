@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { NexusWordmark } from "@/components/brand/nexus-logo";
-import { NAV_LINKS } from "@/components/site/nav-links";
+import { FOOTER_LINKS } from "@/components/site/nav-links";
 import { APP_URL } from "@/lib/site";
 
 const linkClassName =
@@ -19,7 +19,7 @@ export function SiteFooter() {
         </div>
         <nav aria-label="Pie de página">
           <ul className="grid grid-cols-2 gap-x-12 gap-y-3">
-            {NAV_LINKS.map((link) => (
+            {FOOTER_LINKS.map((link) => (
               <li key={link.href}>
                 <Link href={link.href} className={linkClassName}>
                   {link.label}

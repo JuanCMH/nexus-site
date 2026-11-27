@@ -184,3 +184,8 @@ Antes de `#empezar`, sobria, sin escena:
 - «Dónde se usa» quedó como párrafo al pie de «Los módulos de hoy».
 - Con «Nexus One» en la navegación, la cabecera ya no cabía a 1024 px: la
   navegación completa aparece desde `xl` (1280 px) y por debajo va el menú.
+- Después (2026-11-27, aprobado por el dueño): la cabecera queda con las
+  páginas del sitio, «Nexus One», «Precios», «Manual» y «Descargar». Las
+  anclas de la landing («Cómo trabaja», «Qué resuelve», «Qué incluye»,
+  «Empezar») pasan solo al pie (`FOOTER_LINKS`), y la navegación completa
+  vuelve a aparecer desde `lg` (1024 px).

@@ -9,7 +9,7 @@ import { APP_URL } from "@/lib/site";
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-border/60 bg-background/75 backdrop-blur-xl">
-      <div className="mx-auto flex h-14 w-full max-w-6xl items-center gap-4 px-6 xl:gap-6">
+      <div className="mx-auto flex h-14 w-full max-w-6xl items-center gap-4 px-6 lg:gap-6">
         <Link
           href="/"
           aria-label="Nexus, inicio"
@@ -17,8 +17,8 @@ export function SiteHeader() {
         >
           <NexusWordmark className="h-4 w-auto" />
         </Link>
-        <nav aria-label="Principal" className="hidden xl:block">
-          <ul className="flex items-center gap-4 whitespace-nowrap xl:gap-6">
+        <nav aria-label="Principal" className="hidden lg:block">
+          <ul className="flex items-center gap-4 whitespace-nowrap lg:gap-6">
             {NAV_LINKS.map((link) => (
               <li key={link.href}>
                 <Link
@@ -34,11 +34,11 @@ export function SiteHeader() {
         <div className="ml-auto flex items-center gap-2">
           <ThemeToggle />
           {APP_URL ? (
-            <Button asChild variant="ghost" className="hidden xl:inline-flex">
+            <Button asChild variant="ghost" className="hidden lg:inline-flex">
               <a href={APP_URL}>Iniciar sesión</a>
             </Button>
           ) : null}
-          <Button asChild className="max-xl:h-11">
+          <Button asChild className="max-lg:h-11">
             <Link href="/solicitar-acceso">Solicitar acceso</Link>
           </Button>
           <MobileMenu appUrl={APP_URL} />
